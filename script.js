@@ -10,6 +10,7 @@ function defaultGrid() {
       `flex-basis:${setWidth(16)}px;height:${setWidth(16)}px`,
     );
     container.appendChild(divBox);
+    mouseEvent();
   }
 }
 function setWidth(num) {
@@ -17,14 +18,15 @@ function setWidth(num) {
 }
 defaultGrid();
 
-const boxes = document.querySelectorAll(".box");
-
-boxes.forEach((box) => {
-  box.addEventListener("mouseenter", (e) => {
-    const randomColor = `rgb(${random(255)} ${random(255)} ${random(255)})`;
-    e.target.style.background = randomColor;
+function mouseEvent() {
+  let boxes = document.querySelectorAll(".box");
+  boxes.forEach((box) => {
+    box.addEventListener("mouseenter", (e) => {
+      const randomColor = `rgb(${random(255)} ${random(255)} ${random(255)})`;
+      e.target.style.background = randomColor;
+    });
   });
-});
+}
 
 function random(number) {
   return Math.floor(Math.random() * (number + 1));
@@ -48,4 +50,5 @@ function customGrid(num) {
     );
     container.appendChild(divBox);
   }
+  mouseEvent();
 }
