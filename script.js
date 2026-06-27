@@ -29,3 +29,23 @@ boxes.forEach((box) => {
 function random(number) {
   return Math.floor(Math.random() * (number + 1));
 }
+
+let userNum = 0;
+btn.addEventListener("click", () => {
+  userNum = parseInt(prompt("Enter the number of boxes per side :", "16"));
+  customGrid(userNum);
+});
+
+function customGrid(num) {
+  container.innerHTML = "";
+
+  for (let i = 0; i < num * num; i++) {
+    const divBox = document.createElement("div");
+    divBox.classList.add("box");
+    divBox.setAttribute(
+      "style",
+      `flex-basis:${setWidth(num)}px;height:${setWidth(num)}px`,
+    );
+    container.appendChild(divBox);
+  }
+}
