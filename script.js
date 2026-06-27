@@ -22,7 +22,7 @@ function mouseEvent() {
   let boxes = document.querySelectorAll(".box");
   boxes.forEach((box) => {
     box.addEventListener(
-      "mouseenter",
+      "mouseover",
       (e) => {
         const randomColor = `rgb(${random(255)} ${random(255)} ${random(255)})`;
         e.target.style.background = randomColor;
