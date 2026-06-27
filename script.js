@@ -21,10 +21,14 @@ defaultGrid();
 function mouseEvent() {
   let boxes = document.querySelectorAll(".box");
   boxes.forEach((box) => {
-    box.addEventListener("mouseenter", (e) => {
-      const randomColor = `rgb(${random(255)} ${random(255)} ${random(255)})`;
-      e.target.style.background = randomColor;
-    });
+    box.addEventListener(
+      "mouseenter",
+      (e) => {
+        const randomColor = `rgb(${random(255)} ${random(255)} ${random(255)})`;
+        e.target.style.background = randomColor;
+      },
+      { once: true },
+    );
   });
 }
 
