@@ -37,10 +37,14 @@ function random(number) {
 }
 
 let userNum = 0;
-btn.addEventListener("click", () => {
+function getUserNum() {
   userNum = parseInt(prompt("Enter the number of boxes per side :", "16"));
+  if (userNum > 100) {
+    getUserNum();
+  }
   customGrid(userNum);
-});
+}
+btn.addEventListener("click", getUserNum);
 
 function customGrid(num) {
   container.innerHTML = "";
